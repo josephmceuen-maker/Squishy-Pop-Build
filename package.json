@@ -1,0 +1,23 @@
+{
+  "name": "squishy-pop-mobile",
+  "version": "1.0.0",
+  "description": "Squishy Pop — Capacitor wrapper for the Squishy Pop web game (Android first).",
+  "scripts": {
+    "sync": "cap sync",
+    "open:android": "cap open android",
+    "run:android": "cap run android",
+    "assets": "capacitor-assets generate"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.1"
+  }
+}

@@ -1,0 +1,13 @@
+{
+	"android": {
+		"allowMixedContent": true
+	},
+	"appId": "com.squishypop.game",
+	"appName": "Squishy Pop",
+	"server": {
+		"cleartext": true,
+		"url": "https://squishy-pop-live-url-not-set.example.com"
+	},
+	"webDir": "www",
+	"packageClassList": []
+}

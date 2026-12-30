@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Squishy Pop</title>
+<style>
+  html, body { margin:0; height:100%; background:#17122b; color:#fff;
+    font-family: system-ui, -apple-system, sans-serif; }
+  .wrap { height:100%; display:flex; flex-direction:column; align-items:center;
+    justify-content:center; gap:12px; text-align:center; padding:24px; }
+  .balloon { font-size:64px; animation: bob 1.6s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-12px) } }
+  p { opacity:.8; max-width: 320px; line-height:1.45; }
+</style>
+</head>
+<body>
+  <!-- Fallback page only. In the configured test build the app loads the live
+       Squishy Pop web game via server.url in capacitor.config.ts, so this page
+       is seen only briefly at launch or when the device is offline.
+       For the production/store build, replace this www/ folder with the real
+       exported web assets and remove server.url. -->
+  <div class="wrap">
+    <div class="balloon">🎈</div>
+    <h1>Squishy Pop</h1>
+    <p>Loading the game…<br/>If this screen stays, check your connection and reopen the app.</p>
+  </div>
+</body>
+</html>
