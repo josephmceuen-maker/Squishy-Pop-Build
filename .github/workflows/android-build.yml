@@ -22,10 +22,15 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: List SDK platforms this runner can see (diagnostic)
+        run: |
+          export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
+          sdkmanager --list 2>/dev/null | grep -E 'platforms;android-[0-9]+' | head -20 || true
+
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools platforms;android-37 build-tools;37.0.0'
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
