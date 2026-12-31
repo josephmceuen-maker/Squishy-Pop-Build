@@ -1,5 +1,19 @@
 apply plugin: 'com.android.application'
 
+// Release signing: credentials come from a gitignored keystore.properties in
+// this folder (local builds) or from environment variables (CI). Real values
+// are never committed. Expected keys / env vars:
+//   storeFile / KEYSTORE_FILE, storePassword / KEYSTORE_PASSWORD,
+//   keyAlias / KEY_ALIAS, keyPassword / KEY_PASSWORD
+def keystorePropsFile = file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystoreProps.load(new FileInputStream(keystorePropsFile))
+}
+def signingValue = { String propKey, String envKey ->
+    keystoreProps.getProperty(propKey) ?: System.getenv(envKey)
+}
+
 def androidxAppCompatVersion = rootProject.ext.androidxAppCompatVersion
 def androidxCoordinatorLayoutVersion = rootProject.ext.androidxCoordinatorLayoutVersion
 def coreSplashScreenVersion = rootProject.ext.coreSplashScreenVersion
@@ -22,8 +36,20 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        release {
+            def ksFile = signingValue('storeFile', 'KEYSTORE_FILE')
+            if (ksFile) {
+                storeFile file(ksFile)
+                storePassword signingValue('storePassword', 'KEYSTORE_PASSWORD')
+                keyAlias signingValue('keyAlias', 'KEY_ALIAS')
+                keyPassword signingValue('keyPassword', 'KEY_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

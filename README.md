@@ -205,3 +205,30 @@ as a downloadable artifact named `squishy-pop-debug-apk`.
 The APK loads the game from its live public link (see capacitor.config.json),
 so the game must keep its public link enabled for this test build. The store
 build will bundle the game files instead.
+
+## Signed release build (AAB) — status and secrets
+
+The workflow also has a `release` job (manual **Run workflow** dispatch only)
+that builds a signed Android App Bundle and uploads it as the
+`squishy-pop-release-aab` artifact. It stays red until the signing secrets
+below exist — that is expected, not a bug.
+
+Signing is wired in `android/app/build.gradle`: credentials come from a
+gitignored `android/app/keystore.properties` (local) or environment
+variables (CI). Keystore files (`*.keystore`, `*.jks`, `*.p12`) are
+gitignored and are never committed.
+
+Repository secrets the release job expects (Settings -> Secrets and
+variables -> Actions), exactly these names:
+
+- `SQUISHYPOP_KEYSTORE_BASE64` — the upload keystore file, base64-encoded
+- `SQUISHYPOP_KEYSTORE_PASSWORD` — keystore password
+- `SQUISHYPOP_KEY_ALIAS` — `squishypop-upload`
+- `SQUISHYPOP_KEY_PASSWORD` — key password
+
+Still outstanding: the upload keystore itself has not been generated yet.
+Its password must be collected through Muse's Secure Vault flow first
+(never typed into chat, a file, or a commit); once it exists, the keystore
+is generated with OpenSSL, stored under `release/`, and the four secrets
+above are added by hand (the API token used for this repo cannot manage
+Secrets). See `release/README.md`.
